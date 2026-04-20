@@ -6,28 +6,31 @@ services:
   # It is used to store the data for the application
   # The database is exposed on port 3306
   # The data is persisted in a Docker volume
-  mysql:
-    image: mysql:8.0      # Use the official MySQL 8.0 image
-    container_name: mysql_container
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpassword               # Root user's password (change for production)
-      MYSQL_DATABASE: crud_operations                     # Database name
-      MYSQL_USER: myuser                           # Regular user
-      MYSQL_PASSWORD: mypassword                    # Password for `MYSQL_USER`
-    ports:
-      - "3306:3306"                                   # Expose MySQL on port 3306
-    volumes:
-      - db_data:/var/lib/mysql                        # Persist data in a Docker volume
-    networks:
-      - todo_network # To check docker network > docker network ls | grep todo_network
-    # Healthcheck
-    # This checks if the MySQL server is up and running
-    # It will retry 10 times with a timeout of 20 seconds
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      timeout: 20s
-      retries: 10
+  
+  # mysql:
+  #   image: mysql:8.0      # Use the official MySQL 8.0 image
+  #   container_name: mysql_container
+  #   restart: always
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: rootpassword               # Root user's password (change for production)
+  #     MYSQL_DATABASE: crud_operations                     # Database name
+  #     MYSQL_USER: myuser                           # Regular user
+  #     MYSQL_PASSWORD: mypassword                    # Password for `MYSQL_USER`
+  #   ports:
+  #     - "3306:3306"                                   # Expose MySQL on port 3306
+  #   volumes:
+  #     - db_data:/var/lib/mysql                        # Persist data in a Docker volume
+  #   networks:
+  #     - todo_network # To check docker network > docker network ls | grep todo_network
+  #   # Healthcheck
+  #   # This checks if the MySQL server is up and running
+  #   # It will retry 10 times with a timeout of 20 seconds
+  #   healthcheck:
+  #     test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+  #     timeout: 20s
+  #     retries: 10
+      
+      
 
   # phpMyAdmin Service
   # phpMyAdmin is a web interface for MySQL
@@ -43,15 +46,13 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - DB_HOST=mysql # Change to your MySQL host
-      - DB_USER=myuser
-      - DB_PASSWORD=mypassword
+      - DB_HOST=database-1.chaq4ig4g031.us-east-2.rds.amazonaws.com # Change to your MySQL host
+      - DB_USER=admin
+      - DB_PASSWORD=Anirudh123
       - DB_DATABASE=crud_operations
     volumes:
       - ./server:/usr/src/app
-    depends_on:
-      mysql:
-        condition: service_healthy # Wait for MySQL to be healthy before starting the backend
+     # Wait for MySQL to be healthy before starting the backend
     networks:
       - todo_network # To check docker network > docker network ls | grep todo_network
 
