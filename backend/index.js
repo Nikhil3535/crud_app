@@ -32,6 +32,6 @@ let pool;
 
     // start the server
     app.listen(3000, '0.0.0.0', () => {
-        console.log(`Example app listening on port http://localhost:${port}`);
+        console.log(`Example app listening on port http://18.220.199.249:${port}`);
     });
 })();
